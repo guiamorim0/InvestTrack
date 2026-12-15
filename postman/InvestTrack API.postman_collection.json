@@ -1,0 +1,339 @@
+{
+  "info": {
+    "_postman_id": "f91b4a57-ed28-43e2-82fd-cc70328c496f",
+    "name": "InvestTrack API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60401297",
+    "_collection_link": "https://go.postman.co/collection/60401297-f91b4a57-ed28-43e2-82fd-cc70328c496f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Registrar usuário",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Usuario Teste\",\r\n    \"email\": \"teste@email.com\",\r\n    \"senha\": \"senha123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/registrar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "registrar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"Usuario Teste\",\r\n    \"email\": \"teste@email.com\",\r\n    \"senha\": \"senha123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Operações",
+      "item": [
+        {
+          "name": "Comprar ação",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ticker\": \"PETR4\",\r\n    \"tipo\": \"compra\",\r\n    \"quantidade\": 5,\r\n    \"preco_unitario\": 40.0,\r\n    \"data\": \"2026-12-03\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/operacoes/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "operacoes",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vender ação",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ticker\": \"PETR4\",\r\n    \"tipo\": \"venda\",\r\n    \"quantidade\": 5,\r\n    \"preco_unitario\": 40.0,\r\n    \"data\": \"2026-12-03\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/operacoes/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "operacoes",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vender sem saldo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ticker\": \"PETR4\",\r\n    \"tipo\": \"venda\",\r\n    \"quantidade\": 100,\r\n    \"preco_unitario\": 40.0,\r\n    \"data\": \"2026-12-03\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/operacoes/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "operacoes",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar operações",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/operacoes/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "operacoes",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar operações por ticker",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ticker\": \"PETR4\",\r\n    \"tipo\": \"venda\",\r\n    \"quantidade\": 100,\r\n    \"preco_unitario\": 40.0,\r\n    \"data\": \"2026-12-03\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/operacoes/?ticker=PETR4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "operacoes",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "ticker",
+                  "value": "PETR4"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Carteira",
+      "item": [
+        {
+          "name": "Ver carteira",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/carteira/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carteira",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver posição de um ativo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/carteira/PETR4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carteira",
+                "PETR4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}
